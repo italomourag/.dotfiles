@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = kscreen
+
+[Action]
+Description = Restaurando wrapper do kscreen_backend_launcher...
+When = PostTransaction
+Exec = /bin/bash -c 'if [ ! -f /usr/lib/kf6/kscreen_backend_launcher.real ]; then mv /usr/lib/kf6/kscreen_backend_launcher /usr/lib/kf6/kscreen_backend_launcher.real; fi; cp /etc/kscreen-wrapper.sh /usr/lib/kf6/kscreen_backend_launcher; chmod +x /usr/lib/kf6/kscreen_backend_launcher'

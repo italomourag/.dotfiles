@@ -1,0 +1,12 @@
+QMenu::item:selected {
+    background-color: #5294E2;
+    color: white;
+}
+
+QMenu::item {
+    color: #2e3440;
+}
+
+QMenu::separator {
+    height: 0px;
+}

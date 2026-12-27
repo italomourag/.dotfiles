@@ -1,0 +1,440 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=0;x=941;y=1046"/>
+      <property name="length" type="double" value="3.6458333333333335"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="0"/>
+      <property name="size" type="uint" value="29"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="11"/>
+        <value type="int" value="5"/>
+        <value type="int" value="3"/>
+        <value type="int" value="2"/>
+        <value type="int" value="6"/>
+        <value type="int" value="1"/>
+        <value type="int" value="13"/>
+        <value type="int" value="12"/>
+        <value type="int" value="4"/>
+        <value type="int" value="9"/>
+      </property>
+      <property name="length-adjust" type="bool" value="true"/>
+      <property name="nrows" type="uint" value="1"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.90588235294117647"/>
+        <value type="double" value="0.90980392156862744"/>
+        <value type="double" value="0.92156862745098034"/>
+        <value type="double" value="0.74832214765100669"/>
+      </property>
+      <property name="enter-opacity" type="uint" value="100"/>
+      <property name="leave-opacity" type="uint" value="100"/>
+      <property name="autohide-behavior" type="uint" value="2"/>
+      <property name="enable-struts" type="bool" value="true"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="border-width" type="uint" value="2"/>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-12" type="string" value="clock">
+      <property name="digital-date-font" type="string" value="Roboto Condensed, Bold 10"/>
+      <property name="digital-time-font" type="string" value="Roboto Condensed, Bold 10"/>
+      <property name="digital-layout" type="uint" value="3"/>
+      <property name="mode" type="uint" value="2"/>
+      <property name="timezone" type="string" value="Brazil/East"/>
+      <property name="digital-time-format" type="string" value="%_H:%M"/>
+    </property>
+    <property name="plugin-2" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="known-players" type="string" value="Chrome;Chromium;com.github.taiko2k.tauonmb;com.github.th_ch.youtube_music;com.stremio.Stremio;firefox;google-chrome;org.fooyin.fooyin;org.kde.gwenview;org.telegram.desktop;spotify;tauonmb;vlc;YouTube Music"/>
+      <property name="show-notifications" type="uint" value="0"/>
+      <property name="ignored-players" type="string" value="Chrome"/>
+    </property>
+    <property name="plugin-6" type="string" value="systray">
+      <property name="known-legacy-items" type="array">
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (81%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (68%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (83%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (73%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (76%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (79%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012-turbo” ativa: brisa-5510012-turbo (86%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (100%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (82%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (68%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (42%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (41%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (52%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (76%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (80%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (79%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (77%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (83%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (73%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (81%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (84%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-5510012” ativa: brisa-5510012 (65%)"/>
+        <value type="string" value="configurando conexão de rede wi-fi “mecanografia fpo”…"/>
+        <value type="string" value="autenticação necessária pela rede wi-fi “iphone”…"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (72%)"/>
+        <value type="string" value="requisitando um endereço de rede wi-fi para “arainha_ext”…"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (76%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (63%)"/>
+        <value type="string" value="configurando conexão de rede wi-fi “alunos fpo”…"/>
+        <value type="string" value="configurando conexão de rede wi-fi “claro_5g373646”…"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (50%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (49%)"/>
+        <value type="string" value="autenticação necessária pela rede wi-fi “alunos sb/fpo 1”…"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (41%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (53%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (20%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (36%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (36%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (39%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (42%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (43%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (44%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (46%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (47%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (41%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (49%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (45%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha_ext” ativa: arainha_ext (85%)"/>
+        <value type="string" value="conexão de rede wi-fi “arainha” ativa: arainha (62%)"/>
+        <value type="string" value="configurando conexão de rede wi-fi “brisa-3741738”…"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (37%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (46%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (48%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (36%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (53%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel” ativa: pixel (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel” ativa: pixel (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel” ativa: pixel (53%)"/>
+        <value type="string" value="system-config-printer"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (46%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (48%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (58%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel_7404” ativa: pixel_7404 (85%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (40%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (37%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (37%)"/>
+        <value type="string" value="conexão de rede wi-fi “iphone” ativa: iphone (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (80%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (61%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (100%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (80%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (81%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (86%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (73%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (58%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (68%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (38%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (68%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (61%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (35%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (41%)"/>
+        <value type="string" value="conexão de rede wi-fi “fratenura _5g” ativa: fratenura _5g (87%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (68%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (38%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (54%)"/>
+        <value type="string" value="configurando conexão de rede wi-fi “planeta net - apartamentos_5g”…"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (46%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (61%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (53%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (61%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (36%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (58%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (62%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (37%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (52%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (62%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (53%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (73%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (58%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (50%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (25%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (24%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (22%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos_5g” ativa: planeta net - apartamentos_5g (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (77%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (78%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (76%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738” ativa: brisa-3741738 (48%)"/>
+        <value type="string" value="conexão de rede wi-fi “iphone” ativa: iphone (85%)"/>
+        <value type="string" value="conexão de rede wi-fi “iphone” ativa: iphone (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (73%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (68%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (71%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (49%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (66%)"/>
+        <value type="string" value="conexão de rede wi-fi “pixel 7” ativa: pixel 7 (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (63%)"/>
+        <value type="string" value="blueman-tray"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (51%)"/>
+        <value type="string" value="configurando conexão de rede wi-fi “direito - fpo”…"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (41%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (43%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (53%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (46%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (77%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (84%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (79%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (73%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (29%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (27%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (32%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (30%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (57%)"/>
+        <value type="string" value="requisitando um endereço de rede wi-fi para “direito - fpo”…"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (80%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (45%)"/>
+        <value type="string" value="nenhuma conexão de rede"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (80%)"/>
+        <value type="string" value="volumeicon"/>
+        <value type="string" value="xfce4-power-manager"/>
+        <value type="string" value="miniaplicativo gerenciador de redes"/>
+        <value type="string" value="notification-daemon"/>
+        <value type="string" value="notificações"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (50%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (49%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (35%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (44%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (42%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (39%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (45%)"/>
+        <value type="string" value="blueman"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (56%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (89%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (50%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (87%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (82%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (77%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (89%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (79%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (82%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (80%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_2g373646” ativa: claro_2g373646 (84%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (48%)"/>
+        <value type="string" value="requisitando um endereço de rede wi-fi para “claro_5g373646”…"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (82%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (85%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (52%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (64%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (74%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (82%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (87%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (53%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (29%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (62%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (89%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (90%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (97%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (44%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (84%)"/>
+        <value type="string" value="conexão de rede wi-fi “brisa-3741738_ext” ativa: brisa-3741738_ext (100%)"/>
+        <value type="string" value="conexão de rede wi-fi “alf” ativa: alf (29%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (62%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (47%)"/>
+        <value type="string" value="configurando conexão de rede wi-fi “alunos fpo/sb”…"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (89%)"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (34%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (42%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (85%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (90%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (58%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (52%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (61%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (60%)"/>
+        <value type="string" value="conexão de rede wi-fi “direito - fpo” ativa: direito - fpo (72%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (64%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (77%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (69%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (63%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (84%)"/>
+        <value type="string" value="conexão de rede wi-fi “loja acor iris” ativa: loja acor iris (75%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (67%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (62%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (65%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (64%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (70%)"/>
+        <value type="string" value="conexão de rede wi-fi “planeta net - apartamentos” ativa: planeta net - apartamentos (60%)"/>
+        <value type="string" value="requisitando um endereço de rede wi-fi para “alunos fpo/sb”…"/>
+        <value type="string" value="conexão de rede wi-fi “alunos fpo/sb” ativa: alunos fpo/sb (62%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (47%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (49%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (51%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (59%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (42%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (40%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (37%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (35%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (50%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (55%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (57%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (39%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (52%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (54%)"/>
+        <value type="string" value="conexão de rede wi-fi “claro_5g373646” ativa: claro_5g373646 (45%)"/>
+      </property>
+      <property name="known-items" type="array">
+        <value type="string" value="tray-icon tray app"/>
+        <value type="string" value="com.stremio.Stremio"/>
+        <value type="string" value="TelegramDesktop"/>
+        <value type="string" value="easyeffects"/>
+        <value type="string" value="Easy Effects"/>
+        <value type="string" value="org.nicotine_plus.Nicotine"/>
+        <value type="string" value="Tauon"/>
+        <value type="string" value="vlc"/>
+        <value type="string" value="SimpleScreenRecorder"/>
+        <value type="string" value="crow-translate"/>
+        <value type="string" value="nm-applet"/>
+        <value type="string" value="BLEACHBIT"/>
+        <value type="string" value="qBittorrent"/>
+        <value type="string" value="obs"/>
+        <value type="string" value="Stremio"/>
+        <value type="string" value="chrome_status_icon_1"/>
+        <value type="string" value="blueman"/>
+      </property>
+      <property name="hidden-items" type="array">
+      </property>
+      <property name="hidden-legacy-items" type="array">
+      </property>
+      <property name="square-icons" type="bool" value="false"/>
+      <property name="hide-new-items" type="bool" value="false"/>
+      <property name="single-row" type="bool" value="false"/>
+      <property name="icon-size" type="int" value="22"/>
+      <property name="symbolic-icons" type="bool" value="false"/>
+      <property name="menu-is-primary" type="bool" value="false"/>
+    </property>
+    <property name="plugin-3" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-13" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-1" type="string" value="power-manager-plugin"/>
+    <property name="plugin-11" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-5" type="string" value="docklike"/>
+    <property name="plugin-9" type="string" value="showdesktop"/>
+  </property>
+</channel>

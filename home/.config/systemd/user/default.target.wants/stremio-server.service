@@ -1,0 +1,10 @@
+[Unit]
+Description=Stremio Streaming Server
+
+[Service]
+ExecStart=/usr/bin/node %h/.local/share/stremio-server/server.js
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

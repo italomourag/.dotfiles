@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Name=Stremio
+Comment=Stremio Web App
+Exec=google-chrome-stable --app=https://web.stremio.com/ --class=WebApp-Stremio --name=WebApp-Stremio --user-data-dir=/home/ito/.local/share/stremio-webapp
+Terminal=false
+Type=Application
+Icon=stremio
+Categories=AudioVideo;Video;
+StartupWMClass=WebApp-Stremio
+StartupNotify=true

@@ -1,0 +1,11 @@
+[Unit]
+Description=Rebuild KDE menu cache
+After=graphical-session.target dbus.service
+Wants=dbus.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/kbuildsycoca6
+
+[Install]
+WantedBy=default.target

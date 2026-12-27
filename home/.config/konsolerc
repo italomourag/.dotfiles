@@ -1,0 +1,29 @@
+MenuBar=Disabled
+
+[Desktop Entry]
+DefaultProfile=Materia Light.profile
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+ShowWindowTitleOnTitleBar=true
+
+[MainWindow]
+MenuBar=Disabled
+ToolBarsMovable=Enabled
+
+[MainWindow][Toolbar mainToolBar]
+ToolButtonStyle=TextOnly
+
+[MainWindow][Toolbar sessionToolbar]
+ToolButtonStyle=TextOnly
+
+[SplitView]
+SplitViewVisibility=AlwaysHideSplitHeader
+
+[Toolbar mainToolBar]
+ToolButtonStyle=TextOnly
+
+[Toolbar sessionToolbar]
+ToolButtonStyle=TextOnly

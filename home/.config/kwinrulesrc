@@ -1,0 +1,11 @@
+[17291e83-e851-4a61-8d05-1fb4b80e7dd9]
+Description=Configurações de janela para chrome-web.whatsapp.com__-Default
+desktopfile=WebApp-WhatsApp3353
+desktopfilerule=3
+title=web.whatsapp.com
+wmclass=chrome chrome-web.whatsapp.com__-Default
+wmclasscomplete=true
+wmclassmatch=1
+
+[General]
+Order=17291e83-e851-4a61-8d05-1fb4b80e7dd9

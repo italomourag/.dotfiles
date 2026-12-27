@@ -1,0 +1,9 @@
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.NetworkManager.settings.modify.own" ||
+        action.id == "org.freedesktop.NetworkManager.settings.modify.system" ||
+        action.id == "org.freedesktop.NetworkManager.network-control") {
+        if (subject.isInGroup("wheel") || subject.isInGroup("network")) {
+            return polkit.Result.YES;
+        }
+    }
+});

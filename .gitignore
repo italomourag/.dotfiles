@@ -1,0 +1,10 @@
+home/.config/obmenu-generator/icons/
+home/.config/openbox/menu.xml
+*_history
+*.bak
+*.log
+*.tmp
+**/.cache/
+**/Cache/
+**/cache/
+**/GPUCache/

@@ -1,0 +1,8 @@
+[Unit]
+Description=Check power status periodically
+[Timer]
+OnBootSec=5
+OnUnitActiveSec=10
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

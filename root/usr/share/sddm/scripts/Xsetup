@@ -1,0 +1,15 @@
+#!/bin/sh
+# Xsetup - run as root before the login dialog appears
+
+echo 'Xcursor.theme: Breeze_Light' | xrdb -nocpp -merge
+
+# Garante que a tela do notebook esteja ativa
+
+xrandr --output eDP-1 --mode 1920x1080 --primary --auto
+
+# Desliga saídas comuns (caso existam)
+xrandr --output HDMI1 --off 2>/dev/null
+xrandr --output HDMI-1 --off 2>/dev/null
+xrandr --output DP1 --off 2>/dev/null
+xrandr --output DP-1 --off 2>/dev/null
+xrandr --output VGA1 --off 2>/dev/null

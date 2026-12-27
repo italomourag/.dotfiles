@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify power mode
+
+[Service]
+Type=oneshot
+ExecStart=/home/ito/.config/openbox/scripts/power_notify.sh
