@@ -7,7 +7,7 @@
     <screen_edge_strength>20</screen_edge_strength>
   </resistance>
   <focus>
-    <focusNew>no</focusNew>
+    <focusNew>yes</focusNew>
     <!-- sempre tente focar novas janelas quando elas aparecerem. outras regras se
        aplicam -->
     <followMouse>no</followMouse>
@@ -43,9 +43,10 @@
   </placement>
   <theme>
     <name>Materia Dark</name>
-    <titleLayout>LIMC</titleLayout>
+    <titleLayout>ALIMC</titleLayout>
     <!--
       os caracteres disponíveis são NDSLIMC, cada um pode ocorrer no máximo uma vez.
+      A: janela sempre no topo
       N: ícone da janela
       L: rótulo da janela (também conhecido como título).
       I: minimizar
@@ -584,6 +585,15 @@
       </mousebind>
       <mousebind button="Left" action="Click">
         <action name="ToggleShade"/>
+      </mousebind>
+    </context>
+    <context name="Above">
+      <mousebind button="Left" action="Press">
+        <action name="Focus"/>
+        <action name="Raise"/>
+      </mousebind>
+      <mousebind button="Left" action="Click">
+        <action name="ToggleAlwaysOnTop"/>
       </mousebind>
     </context>
     <context name="Iconify">

@@ -1,0 +1,426 @@
+diff --color -ruN a/data/rc.xml b/data/rc.xml
+--- a/data/rc.xml	2013-12-25 13:35:36.000000000 -0200
++++ b/data/rc.xml	2026-12-29 09:07:34.112940168 -0300
+@@ -52,7 +52,7 @@
+   <name>Clearlooks</name>
+   <titleLayout>NLIMC</titleLayout>
+   <!--
+-      available characters are NDSLIMC, each can occur at most once.
++      available characters are NDSALIMC, each can occur at most once.
+       N: window icon
+       L: window label (AKA title).
+       I: iconify
+@@ -60,6 +60,7 @@
+       C: close
+       S: shade (roll up/down)
+       D: omnipresent (on all desktops).
++      A: always on top.
+   -->
+   <keepBorder>yes</keepBorder>
+   <animateIconify>yes</animateIconify>
+@@ -511,6 +512,16 @@
+     </mousebind>
+   </context>
+ 
++  <context name="Above">
++    <mousebind button="Left" action="Press">
++      <action name="Focus"/>
++      <action name="Raise"/>
++    </mousebind>
++    <mousebind button="Left" action="Click">
++      <action name="ToggleAlwaysOnTop"/>
++    </mousebind>
++  </context>
++
+   <context name="Iconify">
+     <mousebind button="Left" action="Press">
+       <action name="Focus"/>
+diff --color -ruN a/obrender/theme.c b/obrender/theme.c
+--- a/obrender/theme.c	2026-12-29 09:07:34.046546654 -0300
++++ b/obrender/theme.c	2026-12-29 09:07:34.105887155 -0300
+@@ -191,6 +191,7 @@
+     theme->btn_desk = RrButtonNew(inst);
+     theme->btn_shade = RrButtonNew(inst);
+     theme->btn_iconify = RrButtonNew(inst);
++    theme->btn_above = RrButtonNew(inst);
+ 
+     /* init appearances */
+     theme->a_focused_grip = RrAppearanceNew(inst, 0);
+@@ -520,6 +521,14 @@
+                            &fbs, normal_mask, NULL);
+     }
+ 
++    /* always on top button */
++    {
++        guchar normal_mask[] =  { 0x3f, 0x00, 0x0c, 0x1e, 0x33, 0x21 };
++        guchar toggled_mask[] = { 0x3f, 0x00, 0x0c, 0x1e, 0x3f, 0x3f };
++        read_button_styles(db, inst, path, theme, theme->btn_above, "above",
++                           &fbs, normal_mask, toggled_mask);
++    }
++
+     /* submenu bullet mask */
+     if (!read_mask(inst, path, "bullet.xbm", &theme->menu_bullet_mask))
+     {
+@@ -1013,6 +1022,7 @@
+         RrButtonFree(theme->btn_desk);
+         RrButtonFree(theme->btn_shade);
+         RrButtonFree(theme->btn_iconify);
++        RrButtonFree(theme->btn_above);
+ 
+         RrColorFree(theme->menu_border_color);
+         RrColorFree(theme->osd_border_color);
+diff --color -ruN a/obrender/theme.h b/obrender/theme.h
+--- a/obrender/theme.h	2014-11-06 01:22:49.000000000 -0200
++++ b/obrender/theme.h	2026-12-29 09:07:34.104948614 -0300
+@@ -174,6 +174,7 @@
+     RrAppearance *osd_focused_button;
+ 
+     gchar *name;
++    RrButton *btn_above;
+ };
+ 
+ /*! The font values are all optional. If a NULL is used for any of them, then
+diff --color -ruN a/openbox/config.c b/openbox/config.c
+--- a/openbox/config.c	2014-11-05 13:19:42.000000000 -0200
++++ b/openbox/config.c	2026-12-29 09:07:34.112542672 -0300
+@@ -1030,6 +1030,7 @@
+         { "Left", "Icon", OB_MOUSE_ACTION_PRESS, "Focus" },
+         { "Left", "AllDesktops", OB_MOUSE_ACTION_PRESS, "Focus" },
+         { "Left", "Shade", OB_MOUSE_ACTION_PRESS, "Focus" },
++        { "Left", "Above", OB_MOUSE_ACTION_PRESS, "Focus" },
+         { "Left", "Client", OB_MOUSE_ACTION_CLICK, "Raise" },
+         { "Left", "Titlebar", OB_MOUSE_ACTION_CLICK, "Raise" },
+         { "Middle", "Titlebar", OB_MOUSE_ACTION_CLICK, "Lower" },
+@@ -1043,11 +1044,13 @@
+         { "Left", "Icon", OB_MOUSE_ACTION_CLICK, "Raise" },
+         { "Left", "AllDesktops", OB_MOUSE_ACTION_CLICK, "Raise" },
+         { "Left", "Shade", OB_MOUSE_ACTION_CLICK, "Raise" },
++        { "Left", "Above", OB_MOUSE_ACTION_CLICK, "Raise" },
+         { "Left", "Close", OB_MOUSE_ACTION_CLICK, "Close" },
+         { "Left", "Maximize", OB_MOUSE_ACTION_CLICK, "ToggleMaximize" },
+         { "Left", "Iconify", OB_MOUSE_ACTION_CLICK, "Iconify" },
+         { "Left", "AllDesktops", OB_MOUSE_ACTION_CLICK, "ToggleOmnipresent" },
+         { "Left", "Shade", OB_MOUSE_ACTION_CLICK, "ToggleShade" },
++        { "Left", "Above", OB_MOUSE_ACTION_CLICK, "ToggleAlwaysOnTop" },
+         { "Left", "TLCorner", OB_MOUSE_ACTION_MOTION, "Resize" },
+         { "Left", "TRCorner", OB_MOUSE_ACTION_MOTION, "Resize" },
+         { "Left", "BLCorner", OB_MOUSE_ACTION_MOTION, "Resize" },
+diff --color -ruN a/openbox/event.c b/openbox/event.c
+--- a/openbox/event.c	2014-11-05 13:19:42.000000000 -0200
++++ b/openbox/event.c	2026-12-29 09:07:34.111914802 -0300
+@@ -906,6 +906,8 @@
+             return &f->desk_press;
+         case OB_FRAME_CONTEXT_SHADE:
+             return &f->shade_press;
++        case OB_FRAME_CONTEXT_ABOVE:
++            return &f->above_press;
+         default:
+             return NULL;
+         }
+@@ -921,6 +923,8 @@
+             return &f->desk_hover;
+         case OB_FRAME_CONTEXT_SHADE:
+             return &f->shade_hover;
++        case OB_FRAME_CONTEXT_ABOVE:
++            return &f->above_hover;
+         default:
+             return NULL;
+         }
+@@ -1029,12 +1033,13 @@
+         case OB_FRAME_CONTEXT_TRCORNER:
+             /* we've left the button area inside the titlebar */
+             if (client->frame->max_hover || client->frame->desk_hover ||
+-                client->frame->shade_hover || client->frame->iconify_hover ||
+-                client->frame->close_hover)
++                client->frame->shade_hover || client->frame->above_hover ||
++                client->frame->iconify_hover || client->frame->close_hover)
+             {
+                 client->frame->max_hover =
+                     client->frame->desk_hover =
+                     client->frame->shade_hover =
++                    client->frame->above_hover =
+                     client->frame->iconify_hover =
+                     client->frame->close_hover = FALSE;
+                 frame_adjust_state(client->frame);
+@@ -1060,12 +1065,14 @@
+             client->frame->max_hover =
+                 client->frame->desk_hover =
+                 client->frame->shade_hover =
++                client->frame->above_hover =
+                 client->frame->iconify_hover =
+                 client->frame->close_hover = FALSE;
+             if (e->xcrossing.mode == NotifyGrab) {
+                 client->frame->max_press =
+                     client->frame->desk_press =
+                     client->frame->shade_press =
++                    client->frame->above_press =
+                     client->frame->iconify_press =
+                     client->frame->close_press = FALSE;
+             }
+diff --color -ruN a/openbox/frame.c b/openbox/frame.c
+--- a/openbox/frame.c	2026-12-29 09:07:34.050644460 -0300
++++ b/openbox/frame.c	2026-12-29 09:07:34.109687177 -0300
+@@ -157,6 +157,7 @@
+     self->close = createWindow(self->title, NULL, mask, &attrib);
+     self->desk = createWindow(self->title, NULL, mask, &attrib);
+     self->shade = createWindow(self->title, NULL, mask, &attrib);
++    self->above = createWindow(self->title, NULL, mask, &attrib);
+     self->icon = createWindow(self->title, NULL, mask, &attrib);
+     self->iconify = createWindow(self->title, NULL, mask, &attrib);
+ 
+@@ -184,9 +185,9 @@
+     XMapWindow(obt_display, self->backfront);
+ 
+     self->max_press = self->close_press = self->desk_press =
+-        self->iconify_press = self->shade_press = FALSE;
++        self->iconify_press = self->shade_press = self->above_press = FALSE;
+     self->max_hover = self->close_hover = self->desk_hover =
+-        self->iconify_hover = self->shade_hover = FALSE;
++        self->iconify_hover = self->shade_hover = self->above_hover = FALSE;
+ 
+     /* make sure the size will be different the first time, so the extent hints
+        will be set */
+@@ -212,6 +213,8 @@
+                   ob_rr_theme->button_size, ob_rr_theme->button_size);
+     XResizeWindow(obt_display, self->shade,
+                   ob_rr_theme->button_size, ob_rr_theme->button_size);
++    XResizeWindow(obt_display, self->above,
++                  ob_rr_theme->button_size, ob_rr_theme->button_size);
+     XResizeWindow(obt_display, self->tltresize,
+                   ob_rr_theme->grip_width, ob_rr_theme->paddingy + 1);
+     XResizeWindow(obt_display, self->trtresize,
+@@ -1024,6 +1027,7 @@
+     window_add(&self->close, CLIENT_AS_WINDOW(self->client));
+     window_add(&self->desk, CLIENT_AS_WINDOW(self->client));
+     window_add(&self->shade, CLIENT_AS_WINDOW(self->client));
++    window_add(&self->above, CLIENT_AS_WINDOW(self->client));
+     window_add(&self->icon, CLIENT_AS_WINDOW(self->client));
+     window_add(&self->iconify, CLIENT_AS_WINDOW(self->client));
+     window_add(&self->handle, CLIENT_AS_WINDOW(self->client));
+@@ -1096,6 +1100,7 @@
+     window_remove(self->close);
+     window_remove(self->desk);
+     window_remove(self->shade);
++    window_remove(self->above);
+     window_remove(self->icon);
+     window_remove(self->iconify);
+     window_remove(self->handle);
+@@ -1138,6 +1143,8 @@
+             return TRUE;
+         if (*lc == 'S' && self->decorations & OB_FRAME_DECOR_SHADE)
+             return TRUE;
++        if (*lc == 'A' && self->decorations & OB_FRAME_DECOR_TITLEBAR)
++            return TRUE;
+         if (*lc == 'I' && self->decorations & OB_FRAME_DECOR_ICONIFY)
+             return TRUE;
+         if (*lc == 'M' && self->decorations & OB_FRAME_DECOR_MAXIMIZE)
+@@ -1183,8 +1190,9 @@
+     const gint right = self->width;
+ 
+     /* turn them all off */
+-    self->icon_on = self->desk_on = self->shade_on = self->iconify_on =
+-        self->max_on = self->close_on = self->label_on = FALSE;
++    self->icon_on = self->desk_on = self->shade_on = self->above_on =
++        self->iconify_on = self->max_on = self->close_on =
++        self->label_on = FALSE;
+     self->label_width = self->width - (ob_rr_theme->paddingx + 1) * 2;
+     self->leftmost = self->rightmost = OB_FRAME_CONTEXT_NONE;
+ 
+@@ -1226,6 +1234,9 @@
+             } else if (*lc == 'S') {
+                 if (firstcon) *firstcon = OB_FRAME_CONTEXT_SHADE;
+                 place_button(self, lc, bwidth, left, i, &x, &self->shade_on, &self->shade_x);
++            } else if (*lc == 'A') {
++                if (firstcon) *firstcon = OB_FRAME_CONTEXT_ABOVE;
++                place_button(self, lc, bwidth, left, i, &x, &self->above_on, &self->above_x);
+             } else if (*lc == 'I') {
+                 if (firstcon) *firstcon = OB_FRAME_CONTEXT_ICONIFY;
+                 place_button(self, lc, bwidth, left, i, &x, &self->iconify_on, &self->iconify_x);
+@@ -1263,6 +1274,13 @@
+     } else
+         XUnmapWindow(obt_display, self->shade);
+ 
++    if (self->above_on) {
++        XMapWindow(obt_display, self->above);
++        XMoveWindow(obt_display, self->above, self->above_x,
++                    ob_rr_theme->paddingy + 1);
++    } else
++        XUnmapWindow(obt_display, self->above);
++
+     if (self->iconify_on) {
+         XMapWindow(obt_display, self->iconify);
+         XMoveWindow(obt_display, self->iconify, self->iconify_x,
+@@ -1370,6 +1388,8 @@
+         return OB_FRAME_CONTEXT_ALLDESKTOPS;
+     else if (!g_ascii_strcasecmp("Shade", name))
+         return OB_FRAME_CONTEXT_SHADE;
++    else if (!g_ascii_strcasecmp("Above", name))
++        return OB_FRAME_CONTEXT_ABOVE;
+     else if (!g_ascii_strcasecmp("Iconify", name))
+         return OB_FRAME_CONTEXT_ICONIFY;
+     else if (!g_ascii_strcasecmp("Icon", name))
+@@ -1516,6 +1536,7 @@
+     if (win == self->icon)              return OB_FRAME_CONTEXT_ICON;
+     if (win == self->desk)              return OB_FRAME_CONTEXT_ALLDESKTOPS;
+     if (win == self->shade)             return OB_FRAME_CONTEXT_SHADE;
++    if (win == self->above)             return OB_FRAME_CONTEXT_ABOVE;
+ 
+     return OB_FRAME_CONTEXT_NONE;
+ }
+diff --color -ruN a/openbox/frame.h b/openbox/frame.h
+--- a/openbox/frame.h	2014-11-05 13:19:42.000000000 -0200
++++ b/openbox/frame.h	2026-12-29 09:07:34.106456084 -0300
+@@ -47,6 +47,7 @@
+     OB_FRAME_CONTEXT_MAXIMIZE,
+     OB_FRAME_CONTEXT_ALLDESKTOPS,
+     OB_FRAME_CONTEXT_SHADE,
++    OB_FRAME_CONTEXT_ABOVE,
+     OB_FRAME_CONTEXT_ICONIFY,
+     OB_FRAME_CONTEXT_ICON,
+     OB_FRAME_CONTEXT_CLOSE,
+@@ -99,6 +100,7 @@
+     Window    close;
+     Window    desk;
+     Window    shade;
++    Window    above;
+     Window    icon;
+     Window    iconify;
+     Window    handle;
+@@ -150,6 +152,7 @@
+     gint      iconify_on; /* if the window iconify button is on */
+     gint      desk_on;    /* if the window all-desktops button is on */
+     gint      shade_on;   /* if the window shade button is on */
++    gint      above_on;   /* if the window always-on-top button is on */
+     gint      max_on;     /* if the window maximize button is on */
+     gint      close_on;   /* if the window close button is on */
+ 
+@@ -160,6 +163,7 @@
+     gint      iconify_x;     /* x-position of the window iconify button */
+     gint      desk_x;        /* x-position of the window all-desktops button */
+     gint      shade_x;       /* x-position of the window shade button */
++    gint      above_x;       /* x-position of the window always-on-top button */
+     gint      max_x;         /* x-position of the window maximize button */
+     gint      close_x;       /* x-position of the window close button */
+     gint      bwidth;        /* border width */
+@@ -179,11 +183,13 @@
+     gboolean  close_press;
+     gboolean  desk_press;
+     gboolean  shade_press;
++    gboolean  above_press;
+     gboolean  iconify_press;
+     gboolean  max_hover;
+     gboolean  close_hover;
+     gboolean  desk_hover;
+     gboolean  shade_hover;
++    gboolean  above_hover;
+     gboolean  iconify_hover;
+ 
+     gboolean  focused;
+diff --color -ruN a/openbox/framerender.c b/openbox/framerender.c
+--- a/openbox/framerender.c	2014-11-05 14:00:49.000000000 -0200
++++ b/openbox/framerender.c	2026-12-29 09:07:34.110554771 -0300
+@@ -30,6 +30,7 @@
+ static void framerender_iconify(ObFrame *self, RrAppearance *a);
+ static void framerender_desk(ObFrame *self, RrAppearance *a);
+ static void framerender_shade(ObFrame *self, RrAppearance *a);
++static void framerender_above(ObFrame *self, RrAppearance *a);
+ static void framerender_close(ObFrame *self, RrAppearance *a);
+ 
+ void framerender_frame(ObFrame *self)
+@@ -126,7 +127,7 @@
+     }
+ 
+     if (self->decorations & OB_FRAME_DECOR_TITLEBAR) {
+-        RrAppearance *t, *l, *m, *n, *i, *d, *s, *c, *clear;
++        RrAppearance *t, *l, *m, *n, *i, *d, *s, *a, *c, *clear;
+         if (self->focused) {
+             t = ob_rr_theme->a_focused_title;
+             l = ob_rr_theme->a_focused_label;
+@@ -177,6 +178,17 @@
+                    (self->shade_hover ?
+                     ob_rr_theme->btn_shade->a_focused_hover :
+                     ob_rr_theme->btn_shade->a_focused_unpressed))));
++            a = (self->client->above ?
++                 (self->above_press ?
++                  ob_rr_theme->btn_above->a_focused_pressed_toggled :
++                  (self->above_hover ?
++                   ob_rr_theme->btn_above->a_focused_hover_toggled :
++                   ob_rr_theme->btn_above->a_focused_unpressed_toggled)) :
++                 (self->above_press ?
++                  ob_rr_theme->btn_above->a_focused_pressed :
++                  (self->above_hover ?
++                   ob_rr_theme->btn_above->a_focused_hover :
++                   ob_rr_theme->btn_above->a_focused_unpressed)));
+             c = (!(self->decorations & OB_FRAME_DECOR_CLOSE) ?
+                  ob_rr_theme->btn_close->a_focused_disabled :
+                  (self->close_press ?
+@@ -234,6 +246,17 @@
+                    (self->shade_hover ?
+                     ob_rr_theme->btn_shade->a_unfocused_hover :
+                     ob_rr_theme->btn_shade->a_unfocused_unpressed))));
++            a = (self->client->above ?
++                 (self->above_press ?
++                  ob_rr_theme->btn_above->a_unfocused_pressed_toggled :
++                  (self->above_hover ?
++                   ob_rr_theme->btn_above->a_unfocused_hover_toggled :
++                   ob_rr_theme->btn_above->a_unfocused_unpressed_toggled)) :
++                 (self->above_press ?
++                  ob_rr_theme->btn_above->a_unfocused_pressed :
++                  (self->above_hover ?
++                   ob_rr_theme->btn_above->a_unfocused_hover :
++                   ob_rr_theme->btn_above->a_unfocused_unpressed)));
+             c = (!(self->decorations & OB_FRAME_DECOR_CLOSE) ?
+                  ob_rr_theme->btn_close->a_unfocused_disabled :
+                  (self->close_press ?
+@@ -301,6 +324,10 @@
+         s->surface.parentx = self->shade_x;
+         s->surface.parenty = ob_rr_theme->paddingy + 1;
+ 
++        a->surface.parent = t;
++        a->surface.parentx = self->above_x;
++        a->surface.parenty = ob_rr_theme->paddingy + 1;
++
+         c->surface.parent = t;
+         c->surface.parentx = self->close_x;
+         c->surface.parenty = ob_rr_theme->paddingy + 1;
+@@ -311,6 +338,7 @@
+         framerender_iconify(self, i);
+         framerender_desk(self, d);
+         framerender_shade(self, s);
++        framerender_above(self, a);
+         framerender_close(self, c);
+     }
+ 
+@@ -404,6 +432,13 @@
+             ob_rr_theme->button_size, ob_rr_theme->button_size);
+ }
+ 
++static void framerender_above(ObFrame *self, RrAppearance *a)
++{
++    if (!self->above_on) return;
++    RrPaint(a, self->above,
++            ob_rr_theme->button_size, ob_rr_theme->button_size);
++}
++
+ static void framerender_close(ObFrame *self, RrAppearance *a)
+ {
+     if (!self->close_on) return;
+diff --color -ruN a/openbox/mouse.c b/openbox/mouse.c
+--- a/openbox/mouse.c	2014-11-05 13:19:42.000000000 -0200
++++ b/openbox/mouse.c	2026-12-29 09:07:34.110760664 -0300
+@@ -82,6 +82,7 @@
+     case OB_FRAME_CONTEXT_MAXIMIZE:
+     case OB_FRAME_CONTEXT_ALLDESKTOPS:
+     case OB_FRAME_CONTEXT_SHADE:
++    case OB_FRAME_CONTEXT_ABOVE:
+     case OB_FRAME_CONTEXT_ICONIFY:
+     case OB_FRAME_CONTEXT_ICON:
+     case OB_FRAME_CONTEXT_CLOSE:
+@@ -350,6 +351,7 @@
+                 if (context == OB_FRAME_CONTEXT_MAXIMIZE ||
+                     context == OB_FRAME_CONTEXT_ALLDESKTOPS ||
+                     context == OB_FRAME_CONTEXT_SHADE ||
++                    context == OB_FRAME_CONTEXT_ABOVE ||
+                     context == OB_FRAME_CONTEXT_ICONIFY ||
+                     context == OB_FRAME_CONTEXT_ICON ||
+                     context == OB_FRAME_CONTEXT_CLOSE)

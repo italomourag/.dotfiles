@@ -121,3 +121,11 @@ osd.hilight.bg:                                         flat
 osd.hilight.bg.color:                                   #2196F3
 osd.unhilight.bg:                                       flat
 osd.unhilight.bg.color:                                 #1e272b
+
+# Botao Above
+window.active.button.above.toggled.unpressed.image.color: #2196F3
+window.active.button.above.toggled.pressed.image.color: #1976d2
+window.active.button.above.toggled.hover.image.color: #64b5f6
+window.inactive.button.above.toggled.unpressed.image.color: #1976d2
+window.inactive.button.above.toggled.pressed.image.color: #2196F3
+window.inactive.button.above.toggled.hover.image.color: #42a5f5
