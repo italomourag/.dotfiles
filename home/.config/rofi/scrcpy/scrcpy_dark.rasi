@@ -1,0 +1,102 @@
+/**
+ * Autor : Aditya Shakya (adi1090x)
+ * Modificado : italomourag (Adaptado para Scrcpy)
+ **/
+
+configuration {
+    font:                       "Roboto Medium 12";
+    show-icons:                 false;
+    scroll-method:              0;
+    disable-history:            true;
+    sidebar-mode:               false;
+}
+
+window {
+    background-color:           transparent;
+    border:                     0;
+    padding:                    0px;
+    border-radius:              6px;
+    width:                      450px;
+}
+
+mainbox {
+    border:                     0;
+    padding:                    0;
+    background-color:           #1e1e1ecc;
+    border-radius:              8px;
+    children:                   [ message, listview ];
+}
+
+message {
+    border:                     0px;
+    padding:                    18px 20px;
+    background-color:           transparent;
+}
+
+textbox {
+    text-color:                 @normal-foreground;
+    background-color:           transparent;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+}
+
+listview {
+    lines:                      7;
+    columns:                    1;
+    fixed-height:               0;
+    border:                     0px;
+    spacing:                    4px;
+    scrollbar:                  false;
+    margin:                     10px;
+    padding:                    0px;
+}
+
+element {
+    border:                     0;
+    padding:                    8px 10px;
+    border-radius:              4px;
+    spacing:                    10px;
+}
+
+element-text {
+    background-color:           inherit;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+}
+
+element.normal.normal {
+    background-color:           rgba(0, 43, 54, 0%);
+    text-color:                 @normal-foreground;
+}
+
+element.normal.urgent {
+    background-color:           @urgent-background;
+    text-color:                 @urgent-foreground;
+}
+
+element.normal.active {
+    background-color:           @active-background;
+    text-color:                 @active-foreground;
+}
+
+element.selected.normal {
+    background-color:           @selected-normal-background;
+    text-color:                 @selected-normal-foreground;
+}
+
+element.selected.urgent {
+    background-color:           @selected-urgent-background;
+    text-color:                 @selected-urgent-foreground;
+}
+
+element.selected.active {
+    background-color:           @selected-active-background;
+    text-color:                 @selected-active-foreground;
+}
+
+element.alternate.normal {
+    background-color:           rgba(0, 43, 54, 0%);
+    text-color:                 @alternate-normal-foreground;
+}
+
+@import "~/.config/rofi/drun/materia_x11.rasi"

@@ -54,15 +54,11 @@ our $SCHEMA = [
     #    ... alguns itens ...
     #{end => undef},
 
-    # Conectividade
+# Conectividade
     {beg => ['Conectividade', 'network-workgroup']},
-        {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh wifi', 'Wi-Fi', 'network-wireless']},
-        {beg => ['Bluetooth', 'bluetooth']},
-            {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh bt-on',     'Ligar Bluetooth',      'bluetooth-active']},
-            {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh bt-off',    'Desligar Bluetooth',   'bluetooth-disabled']},
-            {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh bt-pair',   'Parear dispositivo',   'list-add']},
-            {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh bt-forget', 'Esquecer dispositivo', 'edit-delete']},
-        {end => undef},
+        {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh wifi',    'Wi-Fi',   'network-wireless']},
+        {item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh celular', 'Celular', 'phone']},
+{item => ['bash /home/ito/.config/openbox/scripts/connectivity.sh bt', 'Bluetooth', 'bluetooth']},
     {end => undef},
 
     #        COMANDO       RÓTULO   ÍCONE
